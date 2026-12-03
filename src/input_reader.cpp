@@ -27,4 +27,11 @@ std::string sanitize_label(const std::string& raw) {
     return out;
 }
 
+std::string extract_cli_target(int argc, char* argv[]) {
+    if (argc > 2 && argv[2] != nullptr) {
+        return std::string(argv[2]);
+    }
+    return "default_export";
+}
+
 }  // namespace poc

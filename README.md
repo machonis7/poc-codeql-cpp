@@ -1,9 +1,10 @@
-# POC: GitHub CodeQL (C++)
+# POC: Zero-Cost PR Static Analysis Gate (C/C++ & Bash)
 
-Demo repository comparing native **GitHub Code Scanning + CodeQL** (Advanced Setup, `security-and-quality` query suite) with **SonarQube**.
+Proof-of-Concept repository demonstrating a $0, PR-native static analysis gate using [`ghcr.io/machonis7/unified-static-scanner:latest`](https://github.com/machonis7/static-analysis-scanner).
 
-## Configuration
+## Stack & Tools
 
-- `.github/codeql/codeql-config.yml` — `security-and-quality` query suite and `paths-ignore: ["tests/**"]`.
-- `.github/workflows/codeql-poc.yml` — runs CodeQL (`c-cpp`, `autobuild`) on `push` and `pull_request` targeting `main`.
-- Branch Ruleset on `main` — blocks PR merge on CodeQL Security alerts (`High`/`Critical`) or `Errors`.
+- **C/C++:** CMake (`compile_commands.json`) + `clang-tidy` (`clang-analyzer-*`, `bugprone-*`, `cert-*`, `readability-function-cognitive-complexity`) + `Cppcheck` (SARIF 2.1.0)
+- **Bash:** `ShellCheck` (converted to SARIF 2.1.0)
+- **Secrets & Duplication:** `Gitleaks` + `jscpd`
+- **PR Gate:** `.github/workflows/pr-gate.yml` + Branch Ruleset requiring `Unified Static Scanner`

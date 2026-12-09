@@ -13,3 +13,5 @@ permissions:
 jobs:
   static-analysis:
     uses: machonis7/static-analysis-scanner/.github/workflows/scan.yml@v1
+    with:
+      enable-misra: true   # MISRA C:2012 advisory report for C sources

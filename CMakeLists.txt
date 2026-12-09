@@ -9,6 +9,8 @@ add_executable(poc_app
   src/main.cpp
   src/math_utils.cpp
   src/legacy_inventory.cpp
+  src/demo.cpp
+  src/report.cpp
 )
 
 target_include_directories(poc_app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

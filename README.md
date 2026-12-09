@@ -11,18 +11,18 @@ Evaluation and recommendation: [EVALUATION.md](https://github.com/machonis7/stat
 - Tools: clang-tidy + Clang Static Analyzer, Cppcheck (+ MISRA C:2012 addon), Opengrep taint rules, ShellCheck,
   Gitleaks, jscpd
 - Only findings on lines changed by the PR are reported; results appear as PR annotations (reviewdog),
-  in the job summary and as SARIF in the Security tab.
+  in the job summary and as SARIF artifacts (no GitHub Advanced Security needed).
 
 ## Demo scenarios
 
 | Requirement | Pull request | Expected result |
 |---|---|---|
-| Memory safety (UAF, double free, overflow, null deref, leaks) | [#4](https://github.com/machonis7/poc-codeql-cpp/pull/4) | blocked |
-| Undefined behaviour / runtime errors | [#5](https://github.com/machonis7/poc-codeql-cpp/pull/5) | blocked |
-| Cross-file taint (argv/getenv → system/printf/strcpy) | [#6](https://github.com/machonis7/poc-codeql-cpp/pull/6) | blocked |
-| CERT / MISRA coding standards, complexity, duplication, dead code | [#7](https://github.com/machonis7/poc-codeql-cpp/pull/7) | blocked by CERT FLP30-C, rest advisory |
-| Shell quoting, word splitting, unsafe expansions | [#8](https://github.com/machonis7/poc-codeql-cpp/pull/8) | blocked |
-| New code only: clean change in a file with legacy defects | [#9](https://github.com/machonis7/poc-codeql-cpp/pull/9) | passes |
-| All-in-one showcase | [#2](https://github.com/machonis7/poc-codeql-cpp/pull/2) | blocked |
+| Memory safety (UAF, double free, overflow, null deref, leaks) | [#12](https://github.com/machonis7/poc-codeql-cpp/pull/12) | blocked |
+| Undefined behaviour / runtime errors | [#13](https://github.com/machonis7/poc-codeql-cpp/pull/13) | blocked |
+| Cross-file taint (argv/getenv → system/printf/strcpy) | [#14](https://github.com/machonis7/poc-codeql-cpp/pull/14) | blocked |
+| CERT / MISRA coding standards, complexity, duplication, dead code | [#15](https://github.com/machonis7/poc-codeql-cpp/pull/15) | blocked by CERT FLP30-C, rest advisory |
+| Shell quoting, word splitting, unsafe expansions | [#16](https://github.com/machonis7/poc-codeql-cpp/pull/16) | blocked |
+| New code only: clean change in a file with legacy defects | [#17](https://github.com/machonis7/poc-codeql-cpp/pull/17) | passes |
+| All-in-one showcase | [#18](https://github.com/machonis7/poc-codeql-cpp/pull/18) | blocked |
 
 `src/legacy_inventory.cpp` on `main` intentionally contains pre-existing defects (technical debt baseline).

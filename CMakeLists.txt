@@ -8,6 +8,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(poc_app
   src/main.cpp
   src/math_utils.cpp
+  src/memory_safety.cpp
   src/legacy_inventory.cpp
 )
 

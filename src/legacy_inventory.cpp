@@ -23,4 +23,13 @@ int legacy_first_item(const int* items) {
     return *cursor;  // existing defect: possible null dereference
 }
 
+// New, clean code added by this PR: the gate passes because the pre-existing
+// defects above are on lines this PR does not touch.
+int restock_amount(int current, int target) {
+    if (current >= target) {
+        return 0;
+    }
+    return target - current;
+}
+
 }  // namespace poc
